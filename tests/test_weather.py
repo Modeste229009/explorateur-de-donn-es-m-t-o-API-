@@ -24,3 +24,19 @@ class TestWeather(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+from weather_api import get_weather
+
+def test_get_weather():
+    data = get_weather("Paris")
+    assert "ville" in data
+
+from storage import save_data, load_data
+
+def test_storage():
+    test = [{"ville": "Test"}]
+    save_data(test)
+    data = load_data()
+    assert data[0]["ville"] == "Test"
